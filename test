@@ -1,0 +1,45 @@
+from random import *
+
+def getInputs():
+    n = int(input("Enter the number of simulation to run: "))
+    return n
+
+def checkCarEdge(center,radius): # checks the cars captured by the current radius of camera on simulation
+    left_edge = center + 1
+    right_edge = center - 1
+    status = False
+    if left_edge <= radius and left_edge >= -radius and right_edge <= radius and right_edge >= -radius:
+        status = True
+    return status
+
+def simRadius(n):
+    radius = 2 # initialization of radius before increment
+    newN = 0
+    while True:
+        hitMajor = 0
+        hitMinor = 0
+
+        for i in range(n):
+            cx = uniform(3,-3)
+            if checkCarEdge(cx,3):
+                hitMajor+= 1
+            if checkCarEdge(cx,radius):
+                hitMinor+= 1
+        newN+= 1
+        if hitMajor == 0:
+            prob = float('inf')
+        else:
+            prob = round(((hitMinor/hitMajor)*100),2)
+            if prob > 94.9:
+                break
+            elif newN == n:
+                break
+            radius+= 0.01
+    H = round((radius*2),2)
+    return prob,H
+
+def main():
+    n = getInputs()
+    prob,H = simRadius(n)
+    print("Height for probability of {0}% would be at {1}m".format(prob,H))
+main()
